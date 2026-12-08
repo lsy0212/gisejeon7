@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인류 문명과 기술의 역사 - 슬라이드 빈칸·핵심 97문항</title>
+  <style>
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-tertiary: #21262d;
+      --border-color: #30363d;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --accent-pink: #ff7b9c;
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-red: #f85149;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 { font-size: 1.25rem; color: var(--accent-pink); }
+    .subtitle { font-size: 0.84rem; color: var(--text-secondary); margin-top: 3px; }
+
+    .action-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover { border-color: var(--accent-blue); background-color: #282e36; }
+    button.active {
+      background-color: rgba(255, 123, 156, 0.15);
+      border-color: var(--accent-pink);
+      color: var(--accent-pink);
+      font-weight: 600;
+    }
+
+    .btn-accent {
+      background-color: rgba(88, 166, 255, 0.12);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .stats-bar {
+      max-width: 880px;
+      margin: 16px auto 0;
+      padding: 12px 18px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .stats-bar span strong { color: var(--accent-pink); }
+
+    main {
+      max-width: 880px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    .question-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 18px;
+      transition: border-color 0.2s;
+    }
+
+    .question-card.hidden { display: none; }
+    .question-card.correct-card { border-color: rgba(63, 185, 80, 0.7); }
+    .question-card.wrong-card { border-color: rgba(248, 81, 73, 0.7); }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+    }
+
+    .q-badge {
+      background-color: rgba(255, 123, 156, 0.14);
+      color: var(--accent-pink);
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .q-slide { color: var(--text-secondary); }
+
+    .q-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.03);
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid #262c34;
+    }
+
+    .blank-box {
+      display: inline-block;
+      min-width: 72px;
+      border-bottom: 2px solid var(--accent-pink);
+      color: var(--accent-pink);
+      font-weight: 700;
+      text-align: center;
+      padding: 0 6px;
+      margin: 0 2px;
+    }
+
+    .blank-box.filled {
+      border-bottom-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 9px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background-color: #161d27;
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .option-btn.selected-correct {
+      background-color: rgba(63, 185, 80, 0.18);
+      border-color: var(--accent-green);
+      color: #aff5b4;
+      font-weight: 600;
+    }
+
+    .option-btn.selected-wrong {
+      background-color: rgba(248, 81, 73, 0.18);
+      border-color: var(--accent-red);
+      color: #ffdcd7;
+      font-weight: 600;
+    }
+
+    .option-btn.reveal-correct {
+      border-color: var(--accent-green);
+      background-color: rgba(63, 185, 80, 0.08);
+    }
+
+    .opt-num { font-weight: 700; color: var(--text-secondary); min-width: 18px; }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 15px;
+      background-color: var(--bg-tertiary);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 4px;
+      font-size: 0.89rem;
+      color: #c9d1d9;
+      display: none;
+    }
+
+    .explanation.show { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>🏛️ 인류 문명과 기술의 역사 (전 슬라이드 97문항)</h1>
+      <p class="subtitle">2p ~ 98p 전 슬라이드 1:1 매칭 · 슬라이드 핵심 키워드 빈칸 추론 (5지선다)</p>
+    </div>
+    <div class="action-group">
+      <button class="btn-accent" onclick="shuffleQuestions()">🔀 문제 섞기</button>
+      <button class="btn-accent" id="btnWrongOnly" onclick="toggleWrongOnly()">❌ 오답만 보기</button>
+      <button onclick="resetQuiz()">🔄 초기화</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <span>진행: <strong id="statSolved">0</strong> / <strong>97</strong></span>
+    <span>정답: <strong id="statCorrect" style="color: var(--accent-green);">0</strong> | 오답: <strong id="statWrong" style="color: var(--accent-red);">0</strong></span>
+    <span>정답률: <strong id="statRate">0%</strong></span>
+  </div>
+</header>
+
+<main id="quizContainer"></main>
+
+<script>
+const quizData = [
+  { id: 1, slide: 2, title: "옷과 바느질 발명", q: "옷과 바느질의 발명은 귀 있는 바늘과 실을 사용해 다양한 의류를 겹쳐 입는 [BLANK] 관리 기술이다.", opts: ["몸 에너지", "토템 신앙", "수운 물류", "화폐 가치", "문자 기록"], ans: 0, exp: "정교한 바느질과 의류 겹쳐입기는 체온을 유지해 칼로리 소모를 줄이는 '몸 에너지 관리 기술'입니다." },
+  { id: 2, slide: 3, title: "고성능 재료, 흑요석", q: "석기시대 상품인 흑요석은 절삭력이 탁월하고 박편 제작이 용이하지만, [BLANK]이(가) 단점이다.", opts: ["절삭력", "희소성", "내구성", "가공성", "무게감"], ans: 2, exp: "흑요석은 유리질 화산암으로 매우 날카롭지만 깨지기 쉬워 '내구성'이 단점입니다." },
+  { id: 3, slide: 4, title: "영장류의 그루밍", q: "영장류의 사회적 그루밍은 [BLANK] 제약, 생존 활동 균형, 일대일 접촉의 관계 한계로 집단 확장에 한계가 있다.", opts: ["언어적", "시간적", "공간적", "기술적", "유전적"], ans: 1, exp: "한 번에 한 개체씩 털을 골라주어야 하므로 '시간적 제약'이 집단 규모의 상한선을 결정합니다." },
+  { id: 4, slide: 5, title: "언어와 던바의 수", q: "영국 인류학자 로빈 던바가 제시한 가설로, 언어로 관리할 수 있는 사회적 관계망 한계인 '던바의 수'는 [BLANK]명이다.", opts: ["15", "50", "300", "150", "500"], ans: 3, exp: "던바의 수는 150명(부족)이며, 절친·가족(5), 대가족(15), 씨족(50)의 단계로 구성됩니다." },
+  { id: 5, slide: 6, title: "언어 & 뒷담화", q: "캠프파이어 모임의 대화와 뒷담화는 정보 공유와 평판 전파를 통해 [BLANK]와(과) 동조 압력으로 집단 규범을 강화한다.", opts: ["배제", "포용", "망각", "화폐", "침묵"], ans: 0, exp: "뒷담화는 평판 전파 및 '배제와 동조 압력'을 통해 집단 규범을 자연스럽게 강화합니다." },
+  { id: 6, slide: 7, title: "잉여 수렵시대", q: "호모 사피엔스의 기술과 협력으로 부양능력이 확장되면서 발생한 [BLANK]은(는) 사치, 장식, 예술, 장례, 종교를 낳았다.", opts: ["기근", "분열", "잉여", "전쟁", "정체"], ans: 2, exp: "부양능력의 확장이 낳은 '잉여(Surplus)'가 사치·의례·신화 등 창발적 문화의 원동력이 되었습니다." },
+  { id: 7, slide: 8, title: "사치(奢侈)의 의미", q: "인류학적 관점에서 [BLANK]은(는) 큰 사람(리더, 君子)으로 인정받기 위한 행위 혹은 실제보다 더 크게 보이려는 행위이다.", opts: ["절약", "사치", "노동", "매장", "순장"], ans: 1, exp: "'사치(奢侈)'는 리더(큰 사람)로 인정받거나 실제보다 더 크게 보이려는 사회적 신호 행위입니다." },
+  { id: 8, slide: 9, title: "샤니다르 네안데르탈인", q: "이라크 샤니다르 유적에서 꽃으로 추모한 유해(4호)와 장애 동료를 수십 년간 보호한 유해(1호)는 문명보다 오래된 [BLANK]을(를) 보여준다.", opts: ["계급", "문자", "화폐", "법전", "공감"], ans: 4, exp: "샤니다르 네안데르탈인 유해는 문명 탄생 이전부터 인류에게 깊은 '공감' 능력이 있었음을 보여줍니다." },
+  { id: 9, slide: 10, title: "종교와 장례의 기능", q: "장례의 기능 중 '같은 조상의 자손'은 동족 의식, '인간과 동물의 구분'은 동종 의식, '땅과 영역에 대한 소유 의식'은 [BLANK] 의식이다.", opts: ["동향", "내세", "생존", "계급", "시민"], ans: 0, exp: "조상(동족), 인간과 동물 구분(동종), 땅과 영역 소유 의식(동향 의식)이 집단 정체성을 형성했습니다." },
+  { id: 10, slide: 11, title: "베제르 계곡과 라스코 동굴", q: "프랑스 [BLANK] 계곡은 지리적 환경이 좋아 잉여 수렵 생활이 가능했으며, 라스코 동굴 벽화가 대표적 유적이다.", opts: ["나일", "티그리스", "베제르", "인더스", "황허"], ans: 2, exp: "프랑스 베제르 계곡은 후기 구석기 잉여 수렵 문화의 전성기 유적(라스코 동굴 등)이 밀집한 곳입니다." },
+  { id: 11, slide: 12, title: "동굴 효과", q: "물리적 공간 위에 상징과 이야기를 겹쳐 놓아 초현실 체험을 주는 동굴은 최초의 [BLANK](CPS)이다.", opts: ["행정도시", "실지상공간", "곡물창고", "원형극장", "자유무역항"], ans: 1, exp: "동굴은 물리적 공간 위에 상징과 이야기를 겹친 최초의 실지상공간(Cyber Physical System)입니다." },
+  { id: 12, slide: 13, title: "초현실의 동굴, 토템 신화", q: "라스코 동굴의 '코뿔소, 부상당한 남자와 들소' 벽화는 특별한 관계인 동물과의 영웅적인 [BLANK] 서사(토템 신화)를 담고 있다.", opts: ["비극", "희극", "과학", "회계", "법률"], ans: 0, exp: "동굴 벽화 속 인간과 들소의 대결 장면은 동물과의 특별한 관계를 다룬 영웅적인 비극 서사입니다." },
+  { id: 13, slide: 14, title: "수렵시대 세계관", q: "동물과 인간이 한 가족으로 상호작용하는 세상의 세계관을 [BLANK](이)라 하며, 동굴은 이 신화의 공간이다.", opts: ["유일신교", "합리주의", "중상주의", "토테미즘", "봉건주의"], ans: 3, exp: "수렵시대에는 동물과 인간이 한 가족으로 상호작용한다는 '토테미즘'이 세상을 설명하는 세계관이었습니다." },
+  { id: 14, slide: 15, title: "인간 사회성의 도약", q: "그루밍(50 내외)과 언어(150, 씨족)의 한계를 넘어 수백~수천 명의 친족·부족을 묶어낸 매개체는 [BLANK]이다.", opts: ["설형 문자", "금속 화폐", "토템 신화", "증기 기관", "성문 법전"], ans: 2, exp: "그루밍(50) → 언어(150) → 토템 신화(수백~수천) → 종교 신화(수만 이상) 순으로 공동체가 확장되었습니다." },
+  { id: 15, slide: 16, title: "신화 효과", q: "서로 아는 관계를 넘어 20억 명(2020년 기준, 25.6%)에 달하는 [BLANK] 공동체처럼 지구촌을 묶어내는 힘은 신화 효과에서 나온다.", opts: ["이슬람", "로마", "미케네", "히타이트", "아시리아"], ans: 0, exp: "신화는 직접 알지 못하는 수십억 명의 사람들을 단일한 정체성으로 묶어내는 지구촌 공동체를 가능케 합니다." },
+  { id: 16, slide: 17, title: "자의식의 출발", q: "자기를 느끼고, 생각하고, 의지하고, 행위하는 주체로서 의식하는 [BLANK]의 출발은 인간이 거울을 보는 데서 시작된다.", opts: ["토테미즘", "자의식", "원통인장", "관개농업", "삼각무역"], ans: 1, exp: "'인간은 거울을 본다'는 명제는 자기 자신을 객관적 주체로 성찰하는 자의식(Self-consciousness)의 출발점입니다." },
+  { id: 17, slide: 18, title: "Model의 발명", q: "인간은 타인의 눈으로 자신을 보며, 사피엔스는 자기 자신의 [BLANK](Model)을 만든다.", opts: ["화폐", "석상", "모형", "신전", "무기"], ans: 2, exp: "타인의 시선으로 자신을 비추어 보며 이상적 자아나 규범을 설정하는 '자기 자신의 모형(Model)'을 발명했습니다." },
+  { id: 18, slide: 19, title: "10,000 BCE의 인구 압력", q: "기원전 10,000년경 최상위 포식자 호모 사피엔스 인구가 [BLANK] 명에 달하면서 고생산성 생태권의 부양능력을 초과했다.", opts: ["800만", "8만", "80만", "8,000만", "8억"], ans: 0, exp: "10,000 BCE경 인구가 800만 명으로 늘어나 특정 고생산성 지역에서 국지적 인구 부양능력을 초과하게 되었습니다." },
+  { id: 19, slide: 20, title: "수렵경제의 부양 문제", q: "인구 증가와 더불어 안전·소속·존중·자아실현 등 소비의 [BLANK] 요구(창발적 욕망)가 증가하면서 수렵경제의 한계가 왔다.", opts: ["양적", "질적", "일시적", "강제적", "원시적"], ans: 1, exp: "단순한 식량 양뿐만 아니라 매슬로우 욕구 단계처럼 '소비의 질적 요구(창발적 욕망)'가 증가했습니다." },
+  { id: 20, slide: 21, title: "나투피안 문화", q: "반영구적인 집을 짓고 [BLANK] 수렵 채집 생활을 시작한 문화는 나투피안 문화(Natufian Culture)이다.", opts: ["완전유목형", "해양무역형", "도시국가형", "반정주형", "산업공장형"], ans: 3, exp: "충분한 생산이 보장되는 곳에서 반영구적 집을 짓고 정착하기 시작한 과도기 문화가 나투피안 문화입니다." },
+  { id: 21, slide: 22, title: "나투피안 문화의 증거", q: "나투피안 문화의 반정주형 삶을 보여주는 증거로는 무거운 돌절구, 화려한 장식의 매장, 그리고 곡물로 [BLANK]을(를) 발효한 흔적이 있다.", opts: ["맥주", "포도주", "사탕수수", "올리브유", "간장"], ans: 0, exp: "나투피안 유적에서는 휴대하기 어려운 무거운 돌절구와 야생 곡물을 인공 발효해 맥주를 만든 흔적이 발견되었습니다." },
+  { id: 22, slide: 23, title: "반정주와 조상 숭배", q: "나투피안 문화에서 산 자가 정주하면서 죽은 자도 정주하게 되었고, '우리 땅은 토템신이, 내 땅은 [BLANK]이' 권리를 증명했다.", opts: ["파라오", "사제왕", "조상님", "교황청", "상인회"], ans: 2, exp: "장식된 두개골(조상 숭배)은 씨족 단위의 '내 땅'에 대한 배타적 소유권과 권리를 증명하는 핵심 수단이었습니다." },
+  { id: 23, slide: 24, title: "인구압력 대응 전략", q: "인구 압력에 대응한 두 가지 전략은 대형 갈돌·저장창고 등을 통한 ① 좋은 곳 점유와, 두개골·토템을 통한 ② [BLANK] 주장이다.", opts: ["참정권", "소유권", "면세권", "통행권", "치외법권"], ans: 1, exp: "정주형 투자로 좋은 곳을 점유하고, 조상(두개골)과 토템을 내세워 땅에 대한 '소유권'을 주장했습니다." },
+  { id: 24, slide: 25, title: "정주의 약점: 간헐성 관리", q: "정주하면 식량이 부족해지는 시기가 발생하는데, 이러한 [BLANK] 약점을 해결하기 위해 사람 대신 물품이 이동하는 교역이 시작되었다.", opts: ["간헐성", "영속성", "익명성", "획일성", "확장성"], ans: 0, exp: "이동할 수 없는 정주 생활의 '간헐성(계절·기후적 자원 부족)'은 물품의 이동, 즉 교역과 거래로 극복했습니다." },
+  { id: 25, slide: 26, title: "정주의 조건: 거래 비용", q: "정주 집단 간 교역에서 거래의 확실성을 보장(거래 비용 감소)하기 위해 가장 먼저 확인한 것은 같은 [BLANK](신화)을 가졌는가였다.", opts: ["화폐단위", "혈액형", "언어문자", "군사동맹", "세계관"], ans: 4, exp: "경찰과 법이 없던 시대에는 같은 신화(세계관)를 공유하는 공동체인지 확인하는 것이 거래 비용을 줄이는 핵심이었습니다." },
+  { id: 26, slide: 27, title: "하란 평야", q: "구약시대 아브라함이 머물렀던 땅이자 비옥한 초승달의 변곡점에 위치한 수렵·채집 경제의 핫 플레이스는 [BLANK] 평야이다.", opts: ["기자", "하란", "아테네", "카르타고", "파나마"], ans: 1, exp: "유프라테스 강과 인접한 하란 평야(괴베클리 테페 인근)는 비옥한 초승달의 변곡점으로 자원이 매우 풍부했습니다." },
+  { id: 27, slide: 28, title: "괴베클리 테페", q: "최대 높이 5.5m에 이르는 [BLANK] 형태의 돌기둥 200개 이상이 세워진 세계에서 가장 오래된 거석 신전은 괴베클리 테페이다.", opts: ["T자", "십자가", "원뿔형", "피라미드", "아치형"], ans: 0, exp: "괴베클리 테페는 부싯돌로 석회암을 깎아 만든 최대 5.5m 높이의 T자형 돌기둥 200여 개가 배치된 거석 유적입니다." },
+  { id: 28, slide: 29, title: "수렵시대 판테온", q: "괴베클리 테페는 돌(부싯돌)로 돌(석회석)을 깎아 만든 수렵시대 만신전(판테온)으로, 수렵 집단의 대규모 [BLANK]을(를) 보여준다.", opts: ["노예 징발", "세금 감면", "화폐 발행", "자본 투자", "해상 약탈"], ans: 3, exp: "농경 이전 수렵 집단이 거대한 성소를 짓기 위해 노동과 자원을 결집한 최초의 대규모 공동 자본 투자입니다." },
+  { id: 29, slide: 30, title: "거대 토템 신전의 효과", q: "지상에 세운 거대 토템 신전은 집단 간 교역 플랫폼이 되어 물자 이동으로 간헐성을 해결하고, 장기간 정주에 따른 [BLANK]을(를) 촉진했다.", opts: ["유목화", "작물화", "산업화", "해양화", "사막화"], ans: 1, exp: "신전 중심의 교역과 대규모 공동 투자가 정주성을 강화하면서 주변 야생 식물의 '작물화'를 촉진했습니다." },
+  { id: 30, slide: 31, title: "정주성 이후 농업 혁명", q: "인간의 정주로 인해 죽은 자(장례와 제례), 채집 식물(작물화), 수렵 동물([BLANK])이 함께 정주하며 농업 혁명이 일어났다.", opts: ["가축화", "멸종화", "신격화", "상품화", "야생화"], ans: 0, exp: "인간이 정주하면서 죽은 자(장례), 식물(작물화), 동물(가축화)이 함께 정착하여 농업 혁명(Agri-culture)이 완성되었습니다." },
+  { id: 31, slide: 32, title: "차탈회위크(Catal Huyuk)", q: "1961~1965년 제임스 멜라트 조사팀이 발굴한 초기 정주 유적 차탈회위크에서는 [BLANK]로 만든 약 200개의 건물이 확인되었다.", opts: ["대리석", "통나무", "진흙 벽돌", "화강암", "청동판"], ans: 2, exp: "차탈회위크는 돌이 아닌 '진흙 벽돌'을 이용해 약 200채의 주거 건물을 밀집해 지은 초기 정주 유적입니다." },
+  { id: 32, slide: 33, title: "토템 신전이 이룬 일", q: "동굴에서 나온 토템 신전은 대형 공동체와 교역 활성화를 이끌고, 이는 [BLANK] 강화로 이어져 작물화와 농업 혁명을 달성했다.", opts: ["이동성", "정주성", "유목성", "폐쇄성", "파편성"], ans: 1, exp: "토템 신전 → 대형 공동체·교역 활성화 → '정주성 강화' → 작물화·농업 혁명의 순으로 문명이 도약했습니다." },
+  { id: 33, slide: 34, title: "메소포타미아의 지정학", q: "메소포타미아 상류는 아시리아, 하류는 수메르이며, 하류 평원은 800km 동안 고도차가 [BLANK] 이내일 정도로 완만하다.", opts: ["50m", "5m", "500m", "1,500m", "3,000m"], ans: 0, exp: "하류 수메르 지역은 800km에 걸쳐 고도차가 50m 이내인 완만한 습지와 충적토 평원으로 이루어져 있습니다." },
+  { id: 34, slide: 35, title: "연결성이 약한 강", q: "메소포타미아는 단방향 바람인 북서풍([BLANK])과 변화무쌍한 사행천 때문에 선박 운송과 지역 통합이 어려웠다.", opts: ["무역풍", "편서풍", "계절풍", "샤말", "해륙풍"], ans: 3, exp: "일방적으로 부는 북서풍(샤말)과 물길이 자주 바뀌는 사행천 때문에 메소포타미아의 강은 연결성이 약했습니다." },
+  { id: 35, slide: 36, title: "고대 메소포타미아의 관개 농법", q: "메소포타미아인들은 농업의 물 문제(간헐성)를 극복하기 위해 [BLANK]의 힘으로 수로와 수문을 건설하여 비옥한 충적토에 물을 댔다.", opts: ["화폐", "신화", "철기", "나침반", "증기선"], ans: 1, exp: "대규모 인력을 동원해 관개 수로와 수문을 건설하고 유지할 수 있었던 사회적 결속 동력은 '신화의 힘'이었습니다." },
+  { id: 36, slide: 37, title: "수메르의 인간 창조 신화", q: "수메르 신화에서 하급 노동 신들([BLANK])이 운하 건설과 농사 노동에 지쳐 파업하자, 지혜의 신 엔키가 진흙으로 인간을 만들자고 제안했다.", opts: ["이기기", "아눈나키", "마아트", "오시리스", "스파르토이"], ans: 0, exp: "하급 신 이기기(Igigi)의 파업을 해결하기 위해 최고신 집단 아눈나키가 인간을 '노동하는 존재'로 빚었습니다." },
+  { id: 37, slide: 38, title: "토템 대신 농업 神", q: "수메르 농업 경제에서는 관개 인프라 건설을 위한 대규모 노동 동원과 [BLANK] 징수를 정당화하기 위해 토템보다 농업 신이 효과적이었다.", opts: ["자유", "평등", "세금", "유목", "사냥"], ans: 2, exp: "씨 뿌리기·길들이기·거두기의 농업 신앙은 대규모 관개 노동과 세금 징수를 정당화하는 데 매우 효과적이었습니다." },
+  { id: 38, slide: 39, title: "진흙 문명", q: "돌과 목재가 귀했던 고대 메소포타미아는 진흙에 문자를 쓰고 진흙으로 토기, 벽돌, 집을 만든 [BLANK] 문명이었다.", opts: ["석조", "진흙", "청동", "목조", "철기"], ans: 1, exp: "메소포타미아는 점토판, 토기, 진흙 벽돌 등 모든 물질 문명이 진흙을 기반으로 발전한 '진흙 문명'입니다." },
+  { id: 39, slide: 40, title: "토기의 산업화", q: "고대 메소포타미아에서는 [BLANK]를 이용해 표준형 토기를 빠르게 대량 생산하고 분업화·전문화하여 원거리 교역까지 수행했다.", opts: ["물레", "도르래", "용광로", "인쇄기", "증기기관"], ans: 0, exp: "물레의 발명과 활용은 표준화, 대량 생산, 분업화·전문화라는 고대 토기 산업화를 가능하게 했습니다." },
+  { id: 40, slide: 41, title: "베벨 림 보울", q: "우루크 신전 근처에서 수백만 개가 출토된 표준 규격의 1회용 그릇인 [BLANK]은 노동자에게 정량의 식량을 분배하는 데 쓰였다.", opts: ["카노푸스 단지", "태양의 배", "로제타석", "청화백자", "베벨 림 보울"], ans: 4, exp: "틀로 찍어 대량 생산한 1회용 토기 '베벨 림 보울'은 신전 중심 분배 경제의 상징입니다." },
+  { id: 41, slide: 42, title: "고대 수메르의 중정형 주택", q: "고대 수메르는 덥고 건조한 기후를 고려해 [BLANK]을 중심에 두고 실내 공간을 배치한 주택을 지었으며, 후대 그리스·로마에도 영향을 주었다.", opts: ["온돌", "중정", "지하실", "다락방", "테라스"], ans: 1, exp: "중앙에 열린 공간(중정)을 두어 채광과 통풍을 조절한 중정형 주택은 메소포타미아의 대표적 주거 양식입니다." },
+  { id: 42, slide: 43, title: "고대 수메르는 신전 도시", q: "고대 수메르 도시의 중심은 왕궁이 아닌 지구라트와 신전이었으며, 통치자는 신의 대리인인 [BLANK](Priest-King)이었다.", opts: ["사제왕", "철인왕", "절대군주", "집정관", "총독"], ans: 0, exp: "수메르 도시는 신전이 핵심이고 왕궁은 부속 시설에 불과했으며, 통치자는 제사를 주관하는 사제왕이었습니다." },
+  { id: 43, slide: 44, title: "City of Uruk", q: "기원전 3500년경 세계 최대 도시였던 수메르의 대표 신전 도시 [BLANK]는 하천 흐름의 변화로 인구가 소멸하고 진흙 벽돌 건물이 무너졌다.", opts: ["아테네", "알렉산드리아", "우루크", "콘스탄티노플", "카르타고"], ans: 2, exp: "티그리스·유프라테스 강 사이의 대도시 우루크는 물길(하천 흐름)이 바뀌면서 쇠퇴·소멸했습니다." },
+  { id: 44, slide: 45, title: "Sumer, 문자 발명", q: "수메르에서 발명된 문자는 지식 전달의 시공간적 한계를 극복하고, 생각을 체계화·검증·편집하는 [BLANK]을(를) 다루는 도구가 되었다.", opts: ["화폐", "생각", "무기", "토지", "광물"], ans: 1, exp: "문자는 단순한 기록을 넘어 인간의 '생각을 다루는 도구(체계화, 검증, 편집, 변이와 진화)'로 작동했습니다." },
+  { id: 45, slide: 46, title: "신전에서 문자가 생긴다", q: "성공한 신전의 도시 성장과 거래 활성화로 데이터와 정보가 [BLANK]의 법칙으로 폭증하면서 지구라트에서 문자가 탄생했다.", opts: ["제곱", "반비례", "로그", "황금비", "제로섬"], ans: 0, exp: "도시와 거래가 커질수록 데이터와 정보가 '제곱의 법칙'으로 폭증하여, 발굴된 설형 문자의 80%가 지구라트에서 나왔습니다." },
+  { id: 46, slide: 47, title: "원통인장(Cylinder Seal)", q: "기원전 3500년경 우루크 시기부터 진흙 매체 위에 정보를 새긴 원통을 회전시켜 인쇄한 도구는 [BLANK]이다.", opts: ["목판활자", "금속활자", "파피루스", "원통인장", "로제타석"], ans: 3, exp: "원통인장은 젖은 진흙 위에서 원통을 굴려 연속적인 그림과 문자를 찍어내는 회전식 인쇄 도구입니다." },
+  { id: 47, slide: 48, title: "인쇄 기술의 시초", q: "메소포타미아 원통인장은 원고·판·매체·회전식 인쇄·반전 원리를 통해 정보의 [BLANK]과(와) 동일성을 확보한 인쇄 기술의 시초이다.", opts: ["일회성", "재현성", "비밀성", "유동성", "우연성"], ans: 1, exp: "누가 언제 어디서 찍어도 동일한 결과를 복제해 내는 '정보의 재현성, 동일성, 기술기반성'을 구현했습니다." },
+  { id: 48, slide: 49, title: "수메르 왕명록", q: "비옥한 땅과 물, 진흙을 두고 벌어진 전쟁을 기록한 『수메르 왕명록』에는 '도시가 이기면 그 도시의 [BLANK]이(가) 승진했다'는 세계관이 담겨 있다.", opts: ["신", "상인", "노예", "농부", "서기"], ans: 0, exp: "수메르인들은 도시국가 간의 승패를 곧 수호신들의 권능 대결로 보아, 승리한 도시의 신이 승진한다고 믿었습니다." },
+  { id: 49, slide: 50, title: "엔키두, 길가메시의 친구", q: "반인반수 [BLANK]는 성창녀 샴하트와 6박 7일간 문명을 체험한 뒤 길가메시의 친구가 되었으며, 그의 죽음은 길가메시가 삶과 죽음을 사유하게 했다.", opts: ["훔바바", "아누비스", "엔키두", "호루스", "카드모스"], ans: 2, exp: "야생의 존재였던 엔키두의 문명화와 죽음은 반신반인 길가메시에게 유한한 삶과 죽음의 의미를 깨닫게 했습니다." },
+  { id: 50, slide: 51, title: "고대 이집트 시대 구분", q: "기원전 3100년경 상·하 이집트를 최초로 통일하여 통일 왕조를 연 인물은 [BLANK]이다.", opts: ["람세스 2세", "나르메르", "투탕카멘", "조세르", "쿠푸"], ans: 1, exp: "선왕조 시대를 마감하고 상이집트와 하이집트를 통합하여 제1왕조를 연 통일 군주는 나르메르입니다." },
+  { id: 51, slide: 52, title: "고대 이집트 세계", q: "고대 이집트인들은 나일강을 경계로 해가 뜨는 동쪽은 현세와 생명의 땅, 해가 지는 서쪽은 저승과 [BLANK]의 땅이라는 대칭적 세계관을 가졌다.", opts: ["죽음", "풍요", "교역", "전쟁", "탄생"], ans: 0, exp: "사막에 보호받는 규칙적 자연환경 속에서 동쪽(생명)과 서쪽(죽음)의 대칭적 질서와 균형을 믿었습니다." },
+  { id: 52, slide: 53, title: "이집트 Nile", q: "이집트에서 나일강은 범람보다 전국을 하나로 연결하는 [BLANK] River 기능이 핵심이었으며, 19세기까지 배로 사람과 화물이 이동했다.", opts: ["Border", "Desert", "Mountain", "Highway", "Secret"], ans: 3, exp: "나일강은 이집트의 모든 땅을 연결하는 고속도로(Highway River) 역할을 수행했습니다." },
+  { id: 53, slide: 54, title: "Egypt 문자", q: "고대 이집트에서 행정 문서, 회계, 편지 등을 파피루스에 빠르게 기록하기 위해 사용한 실용 문자는 [BLANK](Hieratic)이다.", opts: ["설형문자", "신관문자", "갑골문자", "알파벳", "한자"], ans: 1, exp: "그림 문자인 신성문자를 흘려 써서 행정·회계 실무에 빠르게 기록하도록 만든 문자가 신관문자(Hieratic)입니다." },
+  { id: 54, slide: 55, title: "고대 이집트 왕권 신화", q: "이집트 왕권 신화에서 왕권은 세트의 폭력이 아니라 정의와 질서([BLANK], Ma'at), 그리고 오시리스-호루스의 정당한 혈통에 의해 정당화된다.", opts: ["마아트", "아밋", "아포피스", "엔릴", "이기기"], ans: 0, exp: "불법적 찬탈자 세트를 물리치고 호루스가 왕위를 계승하는 신화는 정의와 질서(Ma'at)에 기반한 왕권을 정당화합니다." },
+  { id: 55, slide: 56, title: "『사자의 서』 사후 심판", q: "『사자의 서』에서 망자의 심장은 아누비스의 감독 아래 진리와 질서를 상징하는 [BLANK]의 깃털과 저울질하여 평가받는다.", opts: ["오시리스", "토트", "마아트", "아밋", "호루스"], ans: 2, exp: "심장이 마아트의 깃털과 같거나 가벼우면 영원한 이상향 아아루에 이르고, 무거우면 괴물 아밋에게 삼켜집니다." },
+  { id: 56, slide: 57, title: "고대 이집트, 제1중간기", q: "고왕국 말기 신관과 귀족의 세력화로 파라오의 신격이 약화되면서 지방 [BLANK]와(과) 사병 양성이 진행되어 제1중간기 분열이 일어났다.", opts: ["중앙집권", "분권화", "해외팽창", "산업화", "민주화"], ans: 1, exp: "파라오를 신이 아닌 인간으로 보게 되면서 왕권이 약화되고 지방 분권화(제1중간기)를 거쳐 중왕국으로 재통일됩니다." },
+  { id: 57, slide: 58, title: "고대 이집트, 제2중간기", q: "중왕국 이후 [BLANK] 전환(청동기 산업 혁명)과 교류 증가에 따라 레반트의 힉소스 유민이 유입·세력화하여 하이집트를 지배했다.", opts: ["청동기", "철기", "신석기", "증기기관", "정보화"], ans: 0, exp: "구리·주석 교류가 활발해진 청동기 전환기에 전차와 신무기를 보유한 힉소스가 하이집트를 장악했습니다." },
+  { id: 58, slide: 59, title: "19왕조 전기: 군인 왕조", q: "신왕국 19왕조의 [BLANK]는 북방 원정을 계승해 카데시 전투를 수행하고, 히타이트와 장기 경쟁 끝에 평화·동맹조약을 체결했다.", opts: ["나르메르", "조세르", "스네프루", "람세스 1세", "람세스 2세"], ans: 4, exp: "람세스 2세는 카데시 전투와 히타이트와의 평화조약, 아부심벨 건축 등으로 제국 확장의 절정과 한계를 보여주었습니다." },
+  { id: 59, slide: 60, title: "성장 동력: 브론즈 벨트", q: "신왕국 이집트의 성장 동력이었던 [BLANK]는 구리, 주석, 말, 삼나무 등 전략 자원을 거래하는 페니키아-레반트 무역 플랫폼이었다.", opts: ["실크로드", "브론즈 벨트", "다리엔 갭", "에게해 항로", "삼각 무역로"], ans: 1, exp: "카데시-가나안-이집트를 잇는 브론즈 벨트는 청동기와 말, 목재 등 핵심 전략 자원을 공급하던 플랫폼이었습니다." },
+  { id: 60, slide: 61, title: "청동기 문명의 한계와 붕괴", q: "기원전 1200년경 전략 자원 공급망 마비와 [BLANK] 변화로 인한 농업 생산 급감이 겹치면서 청동기 무역 플랫폼과 왕궁·신전 경제가 붕괴했다.", opts: ["기후", "화폐", "종교", "인구감소", "언어"], ans: 0, exp: "브론즈 벨트(구리·주석·말 공급망)의 마비와 기후 변화로 인한 농업 생산 급감으로 청동기 문명이 부양능력을 상실했습니다." },
+  { id: 61, slide: 62, title: "페니키아의 진출", q: "페니키아 티로스의 공주 [BLANK] 신화는 크레타의 미노스 해상 왕국 건설을, 오빠 카드모스 신화는 내륙 테베(카드메이아) 건국을 반영한다.", opts: ["헬레네", "이시스", "유로파", "네프티스", "샴하트"], ans: 2, exp: "제우스에게 납치된 유로파의 아들 미노스가 크레타 해상 왕국을 세웠고, 동생을 찾던 카드모스는 테베를 건국했습니다." },
+  { id: 62, slide: 63, title: "그리스 신화의 핵심", q: "고대 근동 신화가 우주적 질서와 자연을 설명했다면, 그리스 신화의 핵심은 자연이 아닌 [BLANK]과(와) 갈등 기반의 정치·사회 모델링이다.", opts: ["자연", "인간", "태양", "진흙", "강물"], ans: 1, exp: "그리스 신화는 비체계적이고 갈등 기반의 스토리를 통해 혈연·명예·욕망·복수·동맹 등 인간관계를 모델링합니다." },
+  { id: 63, slide: 64, title: "제우스 플랜", q: "붕괴한 청동 무역 네트워크를 대체하기 위해 미케네 세력은 고속선 [BLANK]을(를) 건조해 보스포러스 해협을 지나 콜키스의 황금양털을 가져왔다.", opts: ["아르고호", "태양의 배", "노예선", "범선", "증기선"], ans: 0, exp: "아르고호의 콜키스 원정 성공으로 트로이의 다르다넬스 해협 통제권이 무력화되며 트로이 전쟁의 배경이 되었습니다." },
+  { id: 64, slide: 65, title: "제우스 계획의 자원", q: "그리스가 붕괴한 브론즈 벨트를 대체해 에게해-흑해 플랫폼으로 확보하려던 [BLANK]-코카서스 지역에는 밀, 말, 구리, 주석, 금이 풍부했다.", opts: ["리비아", "누비아", "아라비아", "우크라이나", "시칠리아"], ans: 3, exp: "다르다넬스·보스포러스 해협 너머 흑해 연안(우크라이나-코카서스)의 풍부한 식량과 광물 자원이 핵심 목표였습니다." },
+  { id: 65, slide: 66, title: "그리스의 흑해 항로 개척", q: "아르고 원정(Argonautica)은 에게해에서 흑해로 진입하기 위해 [BLANK] 해협과 보스포러스 해협을 고속 돌파하는 항해였다.", opts: ["지브롤터", "다르다넬스", "호르무즈", "말라카", "베링"], ans: 1, exp: "트로이가 길목을 지키던 다르다넬스 해협과 흑해 입구 보스포러스 해협을 통과하는 것이 흑해 항로의 관건이었습니다." },
+  { id: 66, slide: 67, title: "트로이, 해적을 막아냈다", q: "트로이 전쟁 이후 미케네 세력은 몰락했고, 승리한 트로이 역시 전쟁터가 불타고 주요 소득원인 그리스 [BLANK]이(가) 사라지며 붕괴했다.", opts: ["무역선", "피라미드", "파피루스", "은광산", "철도망"], ans: 0, exp: "해적을 막아냈으나 도시가 파괴되고 통행료와 중계 무역 소득(그리스 무역선)이 사라지면서 트로이도 함께 무너졌습니다." },
+  { id: 67, slide: 68, title: "오디세우스의 귀환", q: "『오디세이아』의 서사는 트로이에서 패전 후 돌아가던 전사들이 항해 중 연안 도시를 [BLANK]하고 표류하며 생존하던 당시 현실을 반영한다.", opts: ["계몽", "포교", "약탈", "농경", "측량"], ans: 2, exp: "전쟁 후 질서가 붕괴한 에게해에서 귀환 전사들이 해적화되어 도시를 약탈하고 표류하던 혼란기를 담고 있습니다." },
+  { id: 68, slide: 69, title: "청동기 세계의 위기", q: "기원전 1200년대 해적떼의 침탈과 난민 발생이 중첩되면서 트로이, [BLANK] 제국, 미케네 문명이 연쇄적으로 멸망하며 청동기 시대가 끝났다.", opts: ["로마", "히타이트", "몽골", "오스만", "압바스"], ans: 1, exp: "기원전 1194~1100년 사이에 트로이, 히타이트 제국, 미케네가 모두 붕괴하며 동지중해 청동기 세계가 막을 내렸습니다." },
+  { id: 69, slide: 70, title: "그리스-페르시아 전쟁", q: "기원전 480년 [BLANK] 해전에서 테미스토클레스의 그리스 연합군이 페르시아 함대를 격파하면서 에게해 패권은 그리스에게 넘어갔다.", opts: ["살라미스", "카데시", "탈라스", "자마", "악티움"], ans: 0, exp: "살라미스 해전 승리로 육상 제국 페르시아의 팽창을 저지하고 에게해-흑해 교역 플랫폼의 지배권을 확립했습니다." },
+  { id: 70, slide: 71, title: "에게해-흑해 연결 플랫폼", q: "페르시아 전쟁 승리 후 아테네가 장악한 [BLANK] 플랫폼은 흑해 곡창지대와 지중해·오리엔트를 잇는 대체 불가능한 교역의 중심이 되었다.", opts: ["홍해", "카스피해", "발트해", "북해", "에게해"], ans: 4, exp: "에게해 플랫폼을 통한 경제 성장과 부양능력 확장이 고전기 그리스의 새로운 정치·사회·경제 체제를 낳았습니다." },
+  { id: 71, slide: 72, title: "근동과 그리스의 신 관념", q: "근동에서 그리스로 넘어가며 신의 역할은 '1. 결정하는 신 → 2. 말하는 신 → 3. [BLANK] 신'으로 변해 인간 스스로 원리를 탐구하게 되었다.", opts: ["노동하는", "침묵하는", "분노하는", "사냥하는", "타협하는"], ans: 1, exp: "신이 원리를 숨긴 채 침묵하게 되면서, 인간이 이성으로 탐구(철학)하고 규칙에 합의(폴리스)하는 문명이 열렸습니다." },
+  { id: 72, slide: 73, title: "근동과 그리스의 비교", q: "지식의 담당자가 근동에서는 오래 배우는 설형·상형문자를 쓰는 '서기'였다면, 그리스에서는 쉽게 배우는 [BLANK]를 쓰는 '개인과 경쟁 학파'였다.", opts: ["음소 문자", "상형 문자", "설형 문자", "신관 문자", "갑골 문자"], ans: 0, exp: "누구나 쉽게 배울 수 있는 완전 알파벳(음소 문자)의 보급은 서기 계급의 지식 독점을 깨고 시민 토론과 학파 논쟁을 이끌었습니다." },
+  { id: 73, slide: 74, title: "라비니움 & 로마 건국", q: "기원전 1177년 아이네이아스의 라비니움 건국, 아들 아스카니우스의 알바 롱가 건국을 거쳐 기원전 753년 [BLANK]이(가) 로마를 건국했다.", opts: ["한니발", "시저", "로물루스", "콘스탄티누스", "테미스토클레스"], ans: 2, exp: "로마 건국 전승은 트로이 유민 아이네이아스 → 아스카니우스 → 로물루스(BC 753)로 이어집니다." },
+  { id: 74, slide: 75, title: "제1차 포에니 전쟁", q: "기원전 264~241년 신흥 로마와 [BLANK] 제국이 지중해 패권을 겨룬 제1차 포에니 전쟁에서 로마가 승리하여 시칠리아·사르데냐·코르시카를 편입했다.", opts: ["페르시아", "카르타고", "히타이트", "미케네", "몽골"], ans: 1, exp: "서지중해의 해상 강국 카르타고와의 1차 포에니 전쟁 승리로 로마는 이탈리아 반도를 넘어 지중해 패권국으로 도약했습니다." },
+  { id: 75, slide: 76, title: "기독교 국교화: 중세의 시작", q: "로마의 기독교 국교화 이후 농업 문명의 신분 제도와 종교 권위가 결합하면서, 다양한 세계 대신 [BLANK] 세계를 의심 없이 믿는 중세가 시작되었다.", opts: ["유일한", "다원적", "과학적", "유목적", "세속적"], ans: 0, exp: "신의 뜻이 곧 법이고 질서가 되는 유일신 세계관이 확립되면서 다원적 세계관이 사라지고 중세 시대가 열렸습니다." },
+  { id: 76, slide: 77, title: "서양은 해양 문명", q: "서양사를 바다 지배권 기준으로 구분할 때, 남지중해(페니키아) → 에게해(그리스) → [BLANK](로마) → 대서양(스페인·네덜란드·영국) 순으로 확장되었다.", opts: ["흑해", "인도양", "태평양", "지중해", "아라비아해"], ans: 3, exp: "육상 지배권이 아닌 바다 지배권을 기준으로 보면 로마 제국(Pax Romana)은 지중해 전체를 내해로 통합한 문명입니다." },
+  { id: 77, slide: 78, title: "유일신 세계관의 구조", q: "서로마 멸망 이후 중세의 유일신 세계관은 절대적 권위, 견고한 [BLANK], 그리고 맹목적 믿음이 결합하여 사회의 변동성을 차단했다.", opts: ["직접 민주정", "신분 제도", "자유 무역망", "시민 의회", "과학 학파"], ans: 1, exp: "농업 문명의 닫힌 사회 구조 속에서 신분 제도와 종교 권위가 결합하여 계급 이동과 사고의 변동성을 차단했습니다." },
+  { id: 78, slide: 79, title: "이슬람 세력 팽창의 원동력", q: "초기 이슬람 제국은 개종자에게 인두세(지즈야)를 영구 면제하고, 알라 앞 만민 평등의 신앙 공동체인 [BLANK]를 통해 피정복민을 통합했다.", opts: ["움마", "폴리스", "카스트", "장원", "길드"], ans: 0, exp: "혈연과 부족 분열을 극복한 개방적 신앙 공동체 '움마'와 파격적 세제 혜택(지즈야 경감·면제)이 이슬람 팽창의 원동력이었습니다." },
+  { id: 79, slide: 80, title: "751년 탈라스 전투", q: "751년 이슬람 압바스 왕조가 당제국(고선지)과 격돌한 [BLANK] 전투에서 승리하면서 중앙아시아와 실크로드 패권을 장악했다.", opts: ["살라미스", "카데시", "탈라스", "포에니", "마라톤"], ans: 2, exp: "카자흐스탄 탈라스 강 유역 전투의 승리로 이슬람 제국은 동서 교역의 핵심 동맥인 실크로드를 지배하게 되었습니다." },
+  { id: 80, slide: 81, title: "탈라스 전투 후 이슬람 제국", q: "632~1258년 확장된 이슬람(사라센) 제국은 대륙과 [BLANK]의 중간에서 유라시아 전역의 연결을 장악하는 지정학적 이점을 누렸다.", opts: ["빙하", "해양", "밀림", "극지방", "심해"], ans: 1, exp: "이베리아부터 중앙아시아까지 뻗은 이슬람 제국은 육상 실크로드와 지중해·인도양 해상 무역의 중간 연결고리를 장악했습니다." },
+  { id: 81, slide: 82, title: "이슬람 학문과 과학", q: "탈라스 전투에서 전파된 [BLANK] 기술 덕분에 9세기 바그다드에서 그리스·페르시아·인도 학술서를 아랍어로 옮기는 대규모 번역 운동이 일어났다.", opts: ["제지", "화약", "나침반", "증기", "금속활자"], ans: 0, exp: "종이 제조 기술의 유입으로 지식 기록 비용이 낮아지면서 바그다드를 중심으로 눈부신 이슬람 지식 혁명이 일어났습니다." },
+  { id: 82, slide: 83, title: "황제의 돈과 힘을 교황에게", q: "1095년 [BLANK] 공의회에서 교황 우르바노 2세가 성지 회복을 명령하자, 유럽 제후와 기사들이 황제의 통제를 벗어나 교황의 명령에 따르게 되었다.", opts: ["니케아", "트리엔트", "콘스탄츠", "바티칸", "클레르몽"], ans: 4, exp: "교황 우르바노 2세의 클레르몽 공의회 연설(십자군 동원)은 황제에게 있던 자원과 군사력을 교황에게 옮기는 계기가 되었습니다." },
+  { id: 83, slide: 84, title: "몽골 실크로드 플랫폼", q: "팍스 몽골리카 시대의 [BLANK]는 초고속 통신·물류(역참제), 기축통화, 신용자본, 다문화를 바탕으로 유라시아를 하나로 묶은 세계화 플랫폼이었다.", opts: ["브론즈 벨트", "몽골 실크로드", "나일 플랫폼", "에게해 항로", "다리엔 갭"], ans: 1, exp: "개방성과 표준화를 갖춘 몽골 실크로드를 통해 청화백자, 비단, 차, 향신료 등 세계 상품이 유라시아 전체 시장에 유통되었습니다." },
+  { id: 84, slide: 85, title: "문명의 파편화: 다리엔 갭", q: "파나마와 콜롬비아 사이의 거리 106km에 달하는 극한의 자연 장벽인 [BLANK]은 남북 아메리카의 작물·가축·문자·바퀴 교류를 단절시켰다.", opts: ["다리엔 갭", "베링 해협", "파나마 운하", "안데스 산맥", "아마존 강"], ans: 0, exp: "106km의 늪지·밀림 장벽인 다리엔 갭 때문에 남북 아메리카 문명은 서로 교류하지 못하고 파편화되었습니다." },
+  { id: 85, slide: 86, title: "총·균·쇠", q: "아메리카 정복 과정에서 천연두·홍역 등 구대륙 전염병([BLANK])은 아메리카 원주민의 약 95%를 사망에 이르게 했다.", opts: ["총", "쇠", "균", "은", "말"], ans: 2, exp: "농업과 가축화가 발달한 유라시아에서 유래한 전염병(균)에 면역력이 없던 아메리카 원주민의 95%가 희생되었습니다." },
+  { id: 86, slide: 87, title: "대항해 시대의 3각 무역", q: "대항해 시대 3각 무역에서 유럽이 아프리카 노예를 아메리카 은과 맞바꿔 중국·인도의 차·비단·도자기를 구매한 결과, 세계 [BLANK]의 75%가 중국으로 모였다.", opts: ["금", "은", "구리", "주석", "철"], ans: 1, exp: "아메리카 포토시 등에서 채굴된 전 세계 은의 75%가 최종적으로 고급 공산품·차 수출국인 중국으로 유입되었습니다." },
+  { id: 87, slide: 88, title: "대서양 노예선", q: "대서양 노예선에 실린 아프리카인들은 약 27주 동안 짐짝처럼 실려 항해했으며, 법적으로 인간이 아닌 [BLANK]으로 처리되었다.", opts: ["화물보험", "생명보험", "시민권자", "자유계약", "왕실사절"], ans: 0, exp: "비인간적 노예 무역 체제 속에서 아프리카 노예들은 선박 화물과 동일한 '화물보험'의 대상으로 취급되었습니다." },
+  { id: 88, slide: 89, title: "Sugar in the Blood", q: "대항해 시대 아메리카 플랜테이션에서 생산되어 유럽으로 수출된 달콤한 [BLANK]은 수많은 아프리카 노예들의 피와 희생의 대가였다.", opts: ["감자", "옥수수", "밀가루", "설탕", "올리브"], ans: 3, exp: "'Sugar in the Blood(설탕은 피였다)'는 노예 노동에 기반한 사탕수수 플랜테이션 경제의 잔혹한 본질을 상징합니다." },
+  { id: 89, slide: 90, title: "노예제도 금지", q: "영국이 1807년 노예제도 금지법을 시행하게 된 근본적 배경은 1760년 [BLANK] 발명으로 인간의 근육 노동보다 석탄을 선택했기 때문이다.", opts: ["나침반", "증기기관", "인쇄기", "화약무기", "방적기"], ans: 1, exp: "산업혁명(증기기관 발명)으로 화석 연료(석탄)가 인력을 대체하는 것이 훨씬 경제적이 되면서 노예제가 폐지되었습니다." },
+  { id: 90, slide: 91, title: "삼나무 배 기술 혁신", q: "쿠푸 왕의 피라미드에서 발견된 '태양의 배'는 레바논산 [BLANK]의 두꺼운 널판을 로프로 엮어 만든 용골 없는 판형 구조이다.", opts: ["삼나무", "참나무", "대나무", "파피루스", "편백나무"], ans: 0, exp: "길이 43.6m, 무게 40톤에 달하는 태양의 배는 레바논 삼나무 널판을 로프로 엮어 나일강 운항에 최적화한 혁신 선박입니다." },
+  { id: 91, slide: 92, title: "고대 이집트 역사 구분", q: "고대 이집트 역사에서 '왕국(Kingdom)'은 정치적 통합과 안정이 유지된 시기이며, [BLANK]은(는) 통일을 유지하지 못한 혼란기 및 이민족 침입기이다.", opts: ["선왕조", "고왕국", "중간기", "신왕국", "제국기"], ans: 2, exp: "이집트 역사는 세부 연도보다 통합·안정기(왕국)와 분열·혼란·외침기(중간기)의 선후 구조를 파악하는 것이 중요합니다." },
+  { id: 92, slide: 93, title: "스텝 피라미드 단지", q: "조세르의 스텝 피라미드 단지는 사라지지 않는 별([BLANK])을 기준으로 남북축 설계를 하여 불멸과 영원한 사후 세계를 지향했다.", opts: ["북극성", "주극성", "태양신", "오리온", "금성"], ans: 1, exp: "밤하늘에서 지평선 아래로 지지 않고 영원히 빛나는 별(주극성)을 향한 남북축 설계는 파라오의 불멸을 상징합니다." },
+  { id: 93, slide: 94, title: "저승 신화와 네크로폴리스", q: "고대 이집트에서는 유한한 현세의 집과 도시는 흙 벽돌로, 영원한 사후의 집과 도시는 [BLANK]로 지었다.", opts: ["돌 벽돌", "진흙 벽돌", "통나무", "청동판", "갈대단"], ans: 0, exp: "현세는 유한하고 사후는 영원하다는 세계관에 따라 왕궁·민가는 흙 벽돌로, 무덤·신전은 영원한 돌 벽돌로 건설했습니다." },
+  { id: 94, slide: 95, title: "기자 피라미드 단지", q: "거대 피라미드, 귀족 무덤(마스타바), 태양의 배, 장제전, 노동자 거주지가 결합된 사후를 위한 복합 도시는 [BLANK]이다.", opts: ["아크로폴리스", "지구라트", "콜로세움", "판테온", "네크로폴리스"], ans: 4, exp: "기자 피라미드 단지는 단순한 무덤이 아니라 사후 세계의 삶을 위해 설계된 거대한 복합 도시(네크로폴리스)입니다." },
+  { id: 95, slide: 96, title: "나일과 배가 만드는 석조 산업", q: "투라(석회석)와 아스완(화강석)에서 채굴한 석재를 배로 운송하는 산업은 농산물 교역과 결합해 우수한 [BLANK](Socio-Capital)을 만들었다.", opts: ["봉건장원", "사회간접자본", "군사기지", "사유재산", "해외식민지"], ans: 1, exp: "나일강 수운과 석조 산업의 결합은 좋은 일자리와 높은 소득뿐만 아니라 항만·운하·행정 등 우수한 사회간접자본을 축적했습니다." },
+  { id: 96, slide: 97, title: "네크로 이코노미 고용 효과", q: "고왕국 피라미드 건설은 가용 노동력(약 60만)의 [BLANK](5~7만 명)를 20년간 고용했으며, 이는 오늘날 우리나라 대기업 전체 취업자 비중과 비슷하다.", opts: ["10%", "1%", "30%", "50%", "80%"], ans: 0, exp: "피라미드 건설의 고용 비중(가용 노동력의 10%)과 왕실 장제전의 상설 소비 수요는 고왕국 경제를 지탱한 핵심 동력이었습니다." },
+  { id: 97, slide: 98, title: "나일 플랫폼 & 피라미드 경제", q: "나일 플랫폼은 석재가 팔리면 농산물도 팔리는 [BLANK] 구조로, 사후 세계 건설(네크로 이코노미)을 통해 경제 전반에 총수요를 공급했다.", opts: ["독점 시장", "암시장", "양면 시장", "물물 교환", "폐쇄 경제"], ans: 2, exp: "농업·축산·어업과 채석·운송·장제·서비스라는 두 시장을 연결하는 양면 시장(나일 플랫폼)이 고대 이집트 번영의 비결이었습니다." }
+];
+
+let currentOrder = [...quizData];
+let userAnswers = {};
+let wrongOnly = false;
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+
+  currentOrder.forEach(item => {
+    const answeredIdx = userAnswers[item.id];
+    const isAnswered = answeredIdx !== undefined;
+    const isCorrect = isAnswered && answeredIdx === item.ans;
+
+    if (wrongOnly && (!isAnswered || isCorrect)) return;
+
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    if (isAnswered) {
+      card.classList.add(isCorrect ? 'correct-card' : 'wrong-card');
+    }
+
+    const blankHtml = isAnswered
+      ? `<span class="blank-box filled">${item.opts[item.ans]}</span>`
+      : `<span class="blank-box">&nbsp;</span>`;
+
+    const formattedQ = item.q.replace('[BLANK]', blankHtml);
+
+    let optsHtml = '';
+    item.opts.forEach((optText, idx) => {
+      let btnClass = 'option-btn';
+      if (isAnswered) {
+        if (idx === item.ans) {
+          btnClass += idx === answeredIdx ? ' selected-correct' : ' reveal-correct';
+        } else if (idx === answeredIdx) {
+          btnClass += ' selected-wrong';
+        }
+      }
+      optsHtml += `
+        <button class="${btnClass}" ${isAnswered ? 'disabled' : ''} onclick="selectAnswer(${item.id}, ${idx})">
+          <span class="opt-num">${idx + 1}.</span>
+          <span>${optText}</span>
+        </button>`;
+    });
+
+    const expPrefix = isAnswered
+      ? (isCorrect
+          ? '<strong style="color: var(--accent-green);">✅ 정답입니다!</strong> '
+          : '<strong style="color: var(--accent-red);">❌ 오답입니다.</strong> ')
+      : '';
+
+    card.innerHTML = `
+      <div class="q-meta">
+        <span class="q-badge">Q${item.id}. ${item.title}</span>
+        <span class="q-slide">Slide ${item.slide}</span>
+      </div>
+      <div class="q-title">${formattedQ}</div>
+      <div class="options-list">${optsHtml}</div>
+      <div class="explanation ${isAnswered ? 'show' : ''}">${expPrefix}${item.exp}</div>
+    `;
+
+    container.appendChild(card);
+  });
+
+  updateStats();
+}
+
+function selectAnswer(qId, optIdx) {
+  if (userAnswers[qId] !== undefined) return;
+  userAnswers[qId] = optIdx;
+  renderQuiz();
+}
+
+function updateStats() {
+  const solvedIds = Object.keys(userAnswers);
+  const solved = solvedIds.length;
+  let correct = 0;
+
+  solvedIds.forEach(idStr => {
+    const id = Number(idStr);
+    const qObj = quizData.find(q => q.id === id);
+    if (qObj && userAnswers[id] === qObj.ans) correct++;
+  });
+
+  const wrong = solved - correct;
+  const rate = solved === 0 ? 0 : Math.round((correct / solved) * 100);
+
+  document.getElementById('statSolved').textContent = solved;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statRate').textContent = rate + '%';
+}
+
+function shuffleQuestions() {
+  for (let i = currentOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [currentOrder[i], currentOrder[j]] = [currentOrder[j], currentOrder[i]];
+  }
+  renderQuiz();
+}
+
+function toggleWrongOnly() {
+  wrongOnly = !wrongOnly;
+  document.getElementById('btnWrongOnly').classList.toggle('active', wrongOnly);
+  renderQuiz();
+}
+
+function resetQuiz() {
+  userAnswers = {};
+  wrongOnly = false;
+  currentOrder = [...quizData];
+  document.getElementById('btnWrongOnly').classList.remove('active');
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
